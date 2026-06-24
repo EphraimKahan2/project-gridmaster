@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>GridMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/icon.PNG">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <center id="screenTitle">
+        <br />
+        <div class="gameTitle">
+            Ephraim's GridMaster game
+        </div>
+        <br />
+    </center>
+    <svg></svg>
+
+    <div id="RulesText" style="display: none; margin-top: 2vh; font-size: 1.8vw; color: darkblue; background-color: lightyellow; padding: 1vw; border-radius: 1vw; text-align: left;">            
+        לוח: מינימום 6x6 מקסימום 9x23 , גודל לבחירה.
+        תורות: שחקנים מניחים X או O בתורות.
+        מטרה: יצירת רצף סמלים (לכיוון מסוים ימין/שמאל אלכסון ).
+        תיקו: הלוח התמלא ללא מנצח.
+    </div>
+
+    <button id="back" style="display: none;"></button>
+
+    <!-- ===== פאנל ניהול אדמין — נעגן בפינה שמאל עליון ===== -->
+    <div id="admin-actions-section" style="display: none;">
+        <h4>🛡️ פאנל ניהול</h4>
+        <div class="admin-btn-row">
+            <button class="admin-btn" id="showUsersBtn" onclick="requestAdminUsers()">
+                👥 משתמשים
+            </button>
+            <button class="admin-btn" id="showMatchesBtn" onclick="requestAdminMatches()">
+                📊 היסטוריה
+            </button>
+        </div>
+
+        <!-- טבלה 1: שמות משתמשים וסיסמאות -->
+        <div class="admin-table-panel" id="users-table-panel">
+            <h5>רשימת משתמשים</h5>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>שם משתמש</th>
+                        <th>סיסמה</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- טבלה 2: היסטוריית משחקי שרת -->
+        <div class="admin-table-panel" id="matches-table-panel">
+            <h5>היסטוריית משחקים</h5>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>שחקן X ❌</th>
+                        <th>שחקן O ⭕</th>
+                        <th>🏆 מנצח</th>
+                    </tr>
+                </thead>
+                <tbody id="matches-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="PlayOptions" style="display: none;"> 
+        <button class="playOption" id="youVSrandomBtn">
+            <img src="images/youVSrandod.png" title="You VS Random Player">
+        </button>
+        
+        <button class="playOption" id="youVSbotBtn">
+            <img src="images/youVSbot.png" title="You VS Bot">
+        </button>
+        
+        <button class="playOption" id="youVSyouBtn">
+            <img src="images/YouVsYou.png" title="You VS You">
+        </button>
+    </div>
+
+<div id="boardOptions" class="menu" style="display: none;">
+    <div class="boardCard" onclick="chooseBoard(6, 6, 60, false, 4)">
+        <div class="cardGlow"></div>
+        <img src="images/6X6.PNG">
+        <h2>6 x 6</h2>
+        <p>6X6 Board</p>
+    </div>
+
+    <div class="boardCard" onclick="chooseBoard(8, 8, 100, false, 6)">
+        <div class="cardGlow"></div>
+        <img src="images/8X8.PNG">
+        <h2>8 x 8</h2>
+        <p>8X8 Board</p>
+    </div>
+
+    <div class="boardCard" onclick="chooseBoard(9, 9, 150, false, 7)">
+        <div class="cardGlow"></div>
+        <img src="images/9X9.PNG">
+        <h2>9 x 9</h2>
+        <p>9X9 Board</p>
+    </div>
+
+    <div class="boardCard" onclick="chooseBoard(3, 3, 3, true)">
+        <div class="cardGlow"></div>
+        <img src="images/9X9.PNG">
+        <h2>? X ?</h2>
+        <p>Custom Board</p>
+    </div>
+</div>
+
+    <div id="timerO" class="sideTimer left timerBox" style="display: none;"> <span id="secondsO">30</span></div>
+    <div id="movesBoxO" class="sideTimer left movesBox" style="display: none;">Moves: <span id="movesO">0</span></div>
+
+    <div id="timerX" class="sideTimer right timerBox" style="display: none;"> <span id="secondsX">30</span></div>
+    <div id="movesBoxX" class="sideTimer right movesBox" style="display: none;">Moves: <span id="movesX">0</span></div>
+
+    <div id="center">
+        <button id="PlayBtn">
+            <img id="PlayImg" src="images/playXO.PNG" alt="play" title="Play GridMaster Game">
+        </button>
+    </div>
+
+    <div id="loadingScreen" style="display: none;">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h2 class="loader-title">Connecting...</h2>
+            <p class="loader-subtitle">Searching for opponent</p>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>🔐 התחברות ל-GridMaster</h2>
+            <p>הכנס שם משתמש וסיסמה כדי לשמור את הסטטיסטיקות שלך במערכת</p>
+            
+            <div class="input-group">
+                <input type="text" id="loginUsername" placeholder="שם משתמש">
+            </div>
+            <div class="input-group">
+                <input type="password" id="loginPassword" placeholder="סיסמה">
+            </div>
+            
+            <p id="loginError" style="color: #ff0055; display: none; font-size: 1.2vw; margin: 10px 0;"></p>
+            
+            <div class="modal-buttons">
+                <button onclick="submitLogin()" class="btn-primary">התחבר וכנס למשחק</button>
+                <button onclick="cancelLogin()" class="btn-secondary">ביטול</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/utils.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/dom.js"></script>
+
+    <script src="js/gameLogic.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/bot.js"></script>
+
+    <script src="js/network.js"></script>
+    <script src="js/admin.js"></script>
+
+    <script src="js/gameController.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

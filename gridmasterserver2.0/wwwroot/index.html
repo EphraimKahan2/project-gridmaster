@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>GridMaster</title>
+    <!--תחילת הפונט הפונט-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+    <!--סוף הפונט-->
+    <link rel="icon" type="image/png" href="images/icon.PNG">
+    <link rel="stylesheet" href="GridMaster.css">
+
+</head>
+<body>
+    <center id="screenTitle">
+        <br />
+        <div class="gameTitle">
+            Ephraim's GridMaster game
+        </div>
+        <br />
+    </center>
+
+         <div id="RulesText" style="display: none; margin-top: 20px; font-size: 18px; color: darkblue; background-color: lightyellow; padding: 10px; border-radius: 10px; text-align: left;">
+            לוח: מינימום 6x6 מקסימום  9x23 , גודל לבחירה.
+
+            תורות: שחקנים מניחים X או O בתורות.
+
+            מטרה: יצירת רצף סמלים (לכיוון מסוים ימין/שמאל אלכסון ).
+            
+            תיקו: הלוח התמלא ללא מנצח.
+        </div>
+
+    <div id="PlayOptions" style="display: none;"> 
+        <button class="playOption" id="youVSrandomBtn">
+            <img src="images/youVSrandod.png" title="You VS Random Player">
+        </button>
+        
+        <button class="playOption" id="youVSbotBtn">
+            <img src="images/youVSbot.png" title="You VS Bot">
+        </button>
+        
+        <button class="playOption" id="youVSyouBtn">
+            <img src="images/YouVsYou.png" title="You VS You">
+        </button>
+    </div>
+
+    <div id="boardOptions" class="menu">
+
+        <div class="boardCard" onclick="chooseBoard(6,6,60)">
+            <div class="cardGlow"></div>
+            <img src="images/6X6.PNG">
+            <h2>6 x 6</h2>
+            <p>6X6 Board</p>
+        </div>
+
+        <div class="boardCard" onclick="chooseBoard(8,8,100)">
+            <div class="cardGlow"></div>
+            <img src="images/8X8.PNG">
+            <h2>8 x 8</h2>
+            <p>8X8 Board</p>
+        </div>
+
+        <div class="boardCard" onclick="chooseBoard(9,9,150)">
+            <div class="cardGlow"></div>
+            <img src="images/9X9.PNG">
+            <h2>9 x 9</h2>
+            <p>9X9 Board</p>
+        </div>
+
+    </div>
+
+    <div id="timerO" class="sideTimer left timerBox"> <span id="secondsO">30</span></div>
+    <div id="movesBoxO" class="sideTimer left movesBox">Moves: <span id="movesO">0</span></div>
+
+    <div id="timerX" class="sideTimer right timerBox"> <span id="secondsX">30</span></div>
+    <div id="movesBoxX" class="sideTimer right movesBox">Moves: <span id="movesX">0</span></div>
+
+    <div id="center">
+        <button id="PlayBtn">
+            <img id="PlayImg" src="images/play XO.PNG" alt="play" title="Play GridMaster Game">
+        </button>
+    </div>
+
+<!-- קונטיינר כפתורי סיום משחק -->
+<div id="endGameActions">
+    <!-- כפתור שחק שוב -->
+    <button id="resetBtn" onclick="resetGame()">
+        <img id="resetImg" src="images/play_again8.PNG" alt="play again">
+    </button>
+
+    <!-- כפתור חזרה הביתה -->
+    <button id="backHomeBtn" onclick="BackHome()">
+        <img id="backHomeImg" src="images/backHome.png" alt="Back Home">
+    </button>
+</div>
+
+    <script src="GridMaster.js"></script>
+</body>
+</html>
+
+
+

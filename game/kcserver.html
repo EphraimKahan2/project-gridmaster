@@ -1,0 +1,104 @@
+import asyncio
+import websockets
+
+connected_clients = set()
+
+async def handle_client(websocket):
+    connected_clients.add(websocket)
+    print(f"New client connected. Total: {len(connected_clients)}")
+
+    try:
+        async for message in websocket:
+            print(f"Received: {message}")
+            try:
+                original_number = int(message)
+                new_number = original_number + 2
+
+                for client in connected_clients:
+                    if client != websocket:
+                        await client.send(str(new_number))
+            except ValueError:
+                print("Invalid number received")
+
+    except websockets.exceptions.ConnectionClosedError:
+        pass
+    finally:
+        connected_clients.remove(websocket)
+        print(f"Client disconnected. Total: {len(connected_clients)}")
+
+async def main():
+    async with websockets.serve(handle_client, "localhost", 8765):
+        print("WebSocket server is running on ws://localhost:8765")
+        await asyncio.Future()
+
+if name == "main":
+    asyncio.run(main())
+Forwarded
+HTML:
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            font-size: 24px;
+            color: green;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>לוח מספרים (WebSocket)</h1>
+    <p>לחץ על אחד המספרים כדי לשלוח אותו לצד השני (בתוספת 2):</p>
+
+    <button onclick="sendNumber(1)">1</button>
+    <button onclick="sendNumber(5)">5</button>
+    <button onclick="sendNumber(10)">10</button>
+    <button onclick="sendNumber(20)">20</button>
+
+    <div id="result">המספר שיתקבל מהצד השני יופיע כאן...</div>
+
+    <script>
+        // התחברות לשרת ה-WebSocket שיוצרנו ב-Python
+        const socket = new WebSocket('ws://localhost:8765');
+
+        // אירוע שמתרחש כשהחיבור מצליח
+        socket.onopen = () => {
+            console.log('מחובר לשרת ה-WebSocket!');
+        };
+
+        // אירוע שמתרחש כשמתקבלת הודעה מהשרת
+        socket.onmessage = (event) => {
+            const receivedNumber = event.data;
+            document.getElementById('result').innerText = "התקבל מהצד השני: " + receivedNumber;
+        };
+
+        // פונקציה לשליחת המספר בלחיצה על כפתור
+        function sendNumber(num) {
+            if (socket.readyState === WebSocket.OPEN) {
+                socket.send(num);
+                console.log('נשלח מספר: ' + num);
+            } else {
+                alert('השרת אינו מחובר כרגע.');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+const STATE = {
+    tor: 0,
+    rows: 0,
+    cols: 0,
+    winCondition: 0,
+    IsWin: false,
+    lastPlayer: '',
+    gameMode: "you",
+    time: 0,
+    timer: null,
+    timeX: 0,
+    timeO: 0,
+    currentPlayer: "O",
+    movesX: 0,
+    movesO: 0,
+    socket: null,
+    myRole: "",
+    myUsername: "",
+    opponentWantsRematch: false
+};
